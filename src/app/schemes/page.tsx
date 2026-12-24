@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BadgeCheck, ChevronLeft, ChevronRight, Landmark, Loader2, Search, SlidersHorizontal,
+  BadgeCheck, ChevronLeft, ChevronRight, Landmark, Loader2, Search, SlidersHorizontal, ArrowUpRight,
 } from "lucide-react";
 import type { Scheme } from "@/types";
 import { formatINR } from "@/lib/matching/engine";
@@ -64,31 +64,38 @@ export default function SchemesPage() {
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900">Explore Government Schemes</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        {all.length} schemes in the knowledge base · verified sources marked with{" "}
-        <BadgeCheck size={13} className="inline text-blue-600" />
-      </p>
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      {/* Positivus Header */}
+      <div className="flex flex-col md:flex-row md:items-center gap-6 mb-10">
+        <span className="positivus-badge text-3xl sm:text-4xl font-semibold px-3 py-1 self-start">
+          Explore Schemes
+        </span>
+        <p className="max-w-xl text-base text-[#191A23]/80 leading-relaxed">
+          {all.length} central & state government schemes in our verified database. Filter by financial support type or search by keyword:
+        </p>
+      </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <div className="relative min-w-[240px] flex-1">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+      {/* Positivus Filter & Search Bar */}
+      <div className="flex flex-wrap items-center gap-4 rounded-[24px] border border-[#191A23] bg-[#F3F3F3] p-4 shadow-[0px_4px_0px_#191A23]">
+        <div className="relative min-w-[260px] flex-1">
+          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#191A23]/60" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, ministry, sector…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm focus:border-emerald-500 focus:outline-none"
+            placeholder="Search schemes by name, sector, ministry…"
+            className="positivus-input w-full pl-11 py-3 text-sm"
           />
         </div>
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal size={15} className="text-slate-400" />
+        <div className="flex flex-wrap items-center gap-2">
+          <SlidersHorizontal size={16} className="text-[#191A23] mr-1 hidden sm:inline" />
           {["All", "Loan", "Subsidy", "Grant", "Training"].map((s) => (
             <button
               key={s}
               onClick={() => { setSupport(s); setPage(1); }}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                support === s ? "bg-emerald-600 text-white" : "bg-white text-slate-600 border border-slate-200 hover:border-emerald-300"
+              className={`rounded-[12px] border border-[#191A23] px-4 py-2 text-xs font-bold transition shadow-[0px_2px_0px_#191A23] cursor-pointer ${
+                support === s
+                  ? "bg-[#B9FF66] text-[#191A23]"
+                  : "bg-white text-[#191A23] hover:bg-slate-100"
               }`}
             >
               {s}
@@ -98,66 +105,96 @@ export default function SchemesPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-24"><Loader2 className="animate-spin text-emerald-600" size={28} /></div>
+        <div className="flex justify-center py-24">
+          <Loader2 className="animate-spin text-[#191A23]" size={32} />
+        </div>
       ) : error ? (
-        <div className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-8 text-center text-sm text-red-700">{error}</div>
+        <div className="mt-10 rounded-[24px] border border-[#191A23] bg-red-100 p-8 text-center text-sm font-semibold text-red-900 shadow-[0px_4px_0px_#191A23]">
+          {error}
+        </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-12 text-center">
-          <Search size={32} className="mx-auto text-slate-300" />
-          <p className="mt-3 text-sm text-slate-600">No schemes found for &quot;{debounced}&quot;. Try a different search term.</p>
+        <div className="mt-10 rounded-[32px] border border-[#191A23] bg-[#F3F3F3] p-12 text-center shadow-[0px_4px_0px_#191A23]">
+          <Search size={36} className="mx-auto text-[#191A23]/40" />
+          <p className="mt-4 text-base font-semibold text-[#191A23]">
+            No schemes found for &quot;{debounced}&quot;.
+          </p>
+          <p className="text-xs text-[#191A23]/70 mt-1">
+            Try adjusting your search keywords or switching support filter back to &quot;All&quot;.
+          </p>
         </div>
       ) : (
         <>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {visible.map((s) => (
               <Link
                 key={s.id}
                 href={`/schemes/${s.id}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                className="group rounded-[32px] border border-[#191A23] bg-white p-7 shadow-[0px_4px_0px_#191A23] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0px_7px_0px_#191A23] flex flex-col justify-between"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                    <Landmark size={18} />
-                  </span>
-                  {s.verificationStatus === "verified" ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
-                      <BadgeCheck size={11} /> Verified source
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[#191A23] bg-[#B9FF66] text-[#191A23]">
+                      <Landmark size={20} />
                     </span>
-                  ) : (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">Demo/Prototype Data</span>
-                  )}
+                    {s.verificationStatus === "verified" ? (
+                      <span className="inline-flex items-center gap-1 rounded-[8px] border border-[#191A23] bg-[#F3F3F3] px-2.5 py-1 text-[11px] font-bold text-[#191A23]">
+                        <BadgeCheck size={12} /> Verified Source
+                      </span>
+                    ) : (
+                      <span className="rounded-[8px] border border-[#191A23] bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                        Demo Data
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-bold text-[#191A23] group-hover:text-black leading-snug">
+                    {s.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#191A23]/70 mt-1">{s.ministry}</p>
+                  <p className="mt-3 line-clamp-2 text-xs sm:text-sm text-[#191A23]/80 leading-relaxed">
+                    {s.description}
+                  </p>
                 </div>
-                <h3 className="mt-3 text-base font-semibold text-slate-900 group-hover:text-emerald-700">{s.name}</h3>
-                <p className="text-xs text-slate-500">{s.ministry}</p>
-                <p className="mt-2 line-clamp-2 text-sm text-slate-600">{s.description}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium">
-                  {s.loan && <span className="rounded-full bg-teal-50 px-2 py-0.5 text-teal-700">Loan</span>}
-                  {s.subsidy && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-700">Subsidy</span>}
-                  {s.grant && <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">Grant</span>}
-                  {s.training && <span className="rounded-full bg-orange-50 px-2 py-0.5 text-orange-700">Training</span>}
-                  {s.maxFunding && (
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">Up to {formatINR(s.maxFunding)}</span>
-                  )}
+
+                <div className="mt-6 pt-4 border-t border-[#191A23]/10 flex items-center justify-between">
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                    {s.loan && <span className="rounded-[6px] border border-[#191A23]/30 bg-[#F3F3F3] px-2 py-0.5 text-[#191A23]">Loan</span>}
+                    {s.subsidy && <span className="rounded-[6px] border border-[#191A23] bg-[#B9FF66] px-2 py-0.5 text-[#191A23]">Subsidy</span>}
+                    {s.grant && <span className="rounded-[6px] border border-[#191A23]/30 bg-[#F3F3F3] px-2 py-0.5 text-[#191A23]">Grant</span>}
+                    {s.training && <span className="rounded-[6px] border border-[#191A23]/30 bg-[#F3F3F3] px-2 py-0.5 text-[#191A23]">Training</span>}
+                    {s.maxFunding && (
+                      <span className="rounded-[6px] border border-[#191A23] bg-[#191A23] px-2 py-0.5 text-white">
+                        Up to {formatINR(s.maxFunding)}
+                      </span>
+                    )}
+                  </div>
+
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#191A23] text-[#B9FF66] transition group-hover:scale-110 ml-2">
+                    <ArrowUpRight size={16} />
+                  </span>
                 </div>
               </Link>
             ))}
           </div>
 
           {pages > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-2">
+            <div className="mt-10 flex items-center justify-center gap-2">
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="rounded-[12px] border border-[#191A23] p-2.5 text-[#191A23] bg-white hover:bg-[#F3F3F3] disabled:opacity-30 shadow-[0px_2px_0px_#191A23] cursor-pointer"
+                aria-label="Previous page"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={18} />
               </button>
               {Array.from({ length: pages }, (_, i) => (
                 <button
                   key={i}
                   onClick={() => setPage(i + 1)}
-                  className={`h-9 w-9 rounded-lg text-sm font-medium ${
-                    page === i + 1 ? "bg-emerald-600 text-white" : "border border-slate-200 text-slate-600 hover:bg-slate-50"
+                  className={`h-10 w-10 rounded-[12px] text-sm font-bold border border-[#191A23] transition cursor-pointer shadow-[0px_2px_0px_#191A23] ${
+                    page === i + 1
+                      ? "bg-[#B9FF66] text-[#191A23]"
+                      : "bg-white text-[#191A23] hover:bg-[#F3F3F3]"
                   }`}
                 >
                   {i + 1}
@@ -166,9 +203,10 @@ export default function SchemesPage() {
               <button
                 onClick={() => setPage(Math.min(pages, page + 1))}
                 disabled={page === pages}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="rounded-[12px] border border-[#191A23] p-2.5 text-[#191A23] bg-white hover:bg-[#F3F3F3] disabled:opacity-30 shadow-[0px_2px_0px_#191A23] cursor-pointer"
+                aria-label="Next page"
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={18} />
               </button>
             </div>
           )}

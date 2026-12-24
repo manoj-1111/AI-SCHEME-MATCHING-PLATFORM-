@@ -1,1 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
+
+:root {
+  --font-positivus: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --color-positivus-green: #B9FF66;
+  --color-positivus-dark: #191A23;
+  --color-positivus-grey: #F3F3F3;
+  --color-positivus-dark-grey: #292A32;
+  --color-positivus-white: #FFFFFF;
+}
+
+body {
+  font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #191A23;
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Positivus Neo-Brutalist / Modern Grotesque Design Tokens */
+.positivus-font {
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+.positivus-shadow {
+  box-shadow: 0px 5px 0px #191A23;
+}
+
+.positivus-shadow-sm {
+  box-shadow: 0px 3px 0px #191A23;
+}
+
+.positivus-shadow-lg {
+  box-shadow: 0px 8px 0px #191A23;
+}
+
+.positivus-shadow-green {
+  box-shadow: 0px 5px 0px #B9FF66;
+}
+
+/* Card presets */
+.positivus-card {
+  border: 1px solid #191A23;
+  border-radius: 45px;
+  box-shadow: 0px 5px 0px #191A23;
+  background-color: #FFFFFF;
+}
+
+.positivus-card-grey {
+  border: 1px solid #191A23;
+  border-radius: 45px;
+  box-shadow: 0px 5px 0px #191A23;
+  background-color: #F3F3F3;
+}
+
+.positivus-card-green {
+  border: 1px solid #191A23;
+  border-radius: 45px;
+  box-shadow: 0px 5px 0px #191A23;
+  background-color: #B9FF66;
+  color: #191A23;
+}
+
+.positivus-card-dark {
+  border: 1px solid #191A23;
+  border-radius: 45px;
+  box-shadow: 0px 5px 0px #191A23;
+  background-color: #191A23;
+  color: #FFFFFF;
+}
+
+/* Positivus Title Badges */
+.positivus-badge {
+  background-color: #B9FF66;
+  color: #191A23;
+  padding: 2px 10px;
+  border-radius: 7px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.positivus-badge-white {
+  background-color: #FFFFFF;
+  color: #191A23;
+  padding: 2px 10px;
+  border-radius: 7px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.positivus-badge-dark {
+  background-color: #191A23;
+  color: #FFFFFF;
+  padding: 2px 10px;
+  border-radius: 7px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* Positivus Buttons */
+.positivus-btn-primary {
+  background-color: #191A23;
+  color: #FFFFFF;
+  border: 1px solid #191A23;
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.positivus-btn-primary:hover {
+  background-color: #B9FF66;
+  color: #191A23;
+}
+
+.positivus-btn-secondary {
+  background-color: transparent;
+  color: #191A23;
+  border: 1px solid #191A23;
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.positivus-btn-secondary:hover {
+  background-color: #191A23;
+  color: #FFFFFF;
+}
+
+.positivus-btn-green {
+  background-color: #B9FF66;
+  color: #191A23;
+  border: 1px solid #191A23;
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.positivus-btn-green:hover {
+  background-color: #191A23;
+  color: #B9FF66;
+}
+
+/* Positivus Form Elements */
+.positivus-input {
+  border: 1px solid #191A23;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  color: #191A23;
+  padding: 14px 20px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.positivus-input:focus {
+  border-color: #191A23;
+  box-shadow: 0 0 0 2px #B9FF66;
+}
+
+/* Custom Speech Bubble Tail for Testimonials */
+.positivus-speech-bubble {
+  position: relative;
+  border: 1px solid #B9FF66;
+  border-radius: 40px;
+  padding: 36px;
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.positivus-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  left: 60px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 22px solid #191A23;
+}
+
+.positivus-speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -25px;
+  left: 59px;
+  width: 0;
+  height: 0;
+  border-left: 21px solid transparent;
+  border-right: 21px solid transparent;
+  border-top: 24px solid #B9FF66;
+}
+
+/* Smooth marquee for logo ticker */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: ticker 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
